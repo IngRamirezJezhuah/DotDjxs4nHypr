@@ -25,8 +25,8 @@ WlSessionLockSurface {
   //   Animacion
   // ==============
   readonly property int iconSize: 120
-  readonly property real panelW: Math.max(iconSize, Math.min(width - 80, 1080))
-  readonly property real panelH: Math.min(iconSize, Math.min(height - 80, col.implicitHeight + 100))
+  readonly property real panelW: Math.max(iconSize, Math.min(width - 80, 1240))
+  readonly property real panelH: Math.max(iconSize, Math.min(height - 80, 660))
 
   property real grow: 0 // esacala giro y blur 
   property real expand: 0 // expansion panel  
@@ -123,9 +123,43 @@ WlSessionLockSurface {
   }
 
   // ==========================
-  //  CONTENIDO DEL LOCKSCREEN
+  //  panel final 
   // ==========================
-  
+  RowLayout {
+    id: panel
+    anchors.centerIn: parent
+    width: root.panelW
+    height: root.panelH
+    spacing: 0 
+
+    // coso de la fase 3 
+    opacity: Math.max(0, (root.expand - 0.45) / 0.55)
+    scale: 0.96 + 0.04 * root.expand
+
+    // Espacio reservado para los cuadritos fastfetch musica y frase 
+    LockLeft {
+      Layout.preferredWidth: root.panelW * 0.31
+      Layout.fillHeight: true
+    }
+
+    LockCenter {
+      id: center 
+      Layout.fillWidth: true
+      Layout.fillHeight: true
+      onUnlocked: root.unlocked()
+    } 
+
+    // Espacio para las notis 
+    Item {
+      Layout.preferredWidth: root.panelW * 0.27
+      Layout.fillHeight: true
+    }
+  }
+  Component.onCompleted: center.focusInput()
+  // ==========================
+  //  Contenido del lockscreen
+  // ==========================
+  /*
   ColumnLayout {
     id: col
     anchors.centerIn: parent
@@ -157,23 +191,6 @@ WlSessionLockSurface {
       Layout.alignment: Qt.AlignHCenter
       Layout.preferredWidth: 170
       Layout.preferredHeight: 170
-
-      /*Image {
-        id: avatar
-        anchors.fill: parent
-        source: "file://" + root.home + "/.face"
-        sourceSize: Qt.size(340)
-        fillMode: Image.PreserveAspectCrop
-        visible: false
-        layer.enabled: true
-      }
-
-      MultiEffect {
-        anchors.fill: parent
-        source: avatar 
-        maskEnabled: true
-        maskSource: avatarMask
-      }*/ 
 
       Image {
         id: avatar
@@ -275,4 +292,5 @@ WlSessionLockSurface {
       }
     }
   }
+  */
 }

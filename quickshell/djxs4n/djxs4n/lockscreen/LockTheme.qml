@@ -8,7 +8,7 @@
  pragma Singleton
  import Quickshell
  import QtQuick
- import "../common"
+ import "../common/Palette.qml"
 
 Singleton {
   function withAlpha(col, alpha) {
@@ -25,8 +25,12 @@ Singleton {
   readonly property color text:    Palette.background
   readonly property color muted:   Palette.color0
   readonly property color accent:  Palette.color5
-  readonly property color accent2: Palette.color12
+  readonly property color accent2: Palette.color7
   readonly property color clock:   Palette.color11
   readonly property color danger:  Palette.color9
-
+  readonly property color surface: withAlpha(Palette.color7, 0.72)
+  readonly property color line: withAlpha(Palette.color5, 0.50)
+  readonly property color soft: withAlpha(Palette.color6, 0.38)
 }
+
+
