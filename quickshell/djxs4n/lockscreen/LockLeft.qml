@@ -30,9 +30,9 @@
        Layout.fillHeight: true
      }
 
-     /*PhraseCard {
+     CarruselCard {
        Layout.fillWidth: true
        Layout.fillHeight: true 
-     }*/ 
+     } 
    }
  }
