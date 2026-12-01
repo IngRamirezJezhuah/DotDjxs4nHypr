@@ -38,7 +38,7 @@ Row {
         MouseArea {
           anchors.fill: parent
           cursorShape: Qt.PointingHandCursor
-          onClicked: Hyprland.dispatch( "hl.dps.focus({ workspace = " + parent.wsId + " })" )
+          onClicked: Hyprland.dispatch( "workspace" + parent.wsId )
       }
     }
   }

@@ -9,28 +9,25 @@
  import Quickshell
  import QtQuick
  import "../common"
-
+ 
 Singleton {
-  function withAlpha(col, alpha) {
-    if (!col) return Qt.rgba(0.10, 0.07, 0.14, alpha)
-    return Qt.rgba(col.r, col.g, col.b, alpha)
+  function alpha(col, a) {
+    if (!col || col.r === undefined) return Qt.rgba(0.05, 0.01, 0.12, a)
+    return Qt.rgba(col.r, col.g, col.b, a)
   }
 
-  readonly property color base: Palette.background
+  readonly property color base:    Theme.background
+  readonly property color overlay: alpha(base, 0.55)
+  readonly property color panel:   alpha(Theme.color7, 0.96)
+  readonly property color card:    alpha(Theme.color6, 0.80)
 
-  readonly property color overlay: withAlpha(base, 0.45)
-  readonly property color panel:   withAlpha(base, 0.88)
-  readonly property color card:    withAlpha(Palette.color0, 0.92)
-
-  readonly property color text:    Palette.foreground
-  readonly property color muted:   Palette.color8
-  readonly property color accent:  Palette.color7
-  readonly property color accent2: Palette.color12
-  readonly property color clock:   Palette.color13
-  readonly property color danger:  Palette.color9
-
-  // Debug temporal: quítalo cuando funcione
-  Component.onCompleted: {
-    console.log("LockTheme:", base, accent, clock, text)
-  }
+  readonly property color text:    Theme.background
+  readonly property color muted:   Theme.color0
+  readonly property color accent:  Theme.color5
+  readonly property color accent2: Theme.color12
+  readonly property color clock:   Theme.color11
+  readonly property color danger:  Theme.color9
+  readonly property color surface: alpha(Theme.color7, 0.72)
+  readonly property color line:    alpha(Theme.color5, 0.50)
+  readonly property color soft:    alpha(Theme.color6, 0.38)
 }
