@@ -5,6 +5,7 @@
  *  ~/.config/quickshell/djxs4n/lockscreen/PhraseCard.qml
  ===========================================*/
  import QtQuick 
+ import QtQuick.Effects
  import Quickshell 
  import Quickshell.Io 
  import "../common/"
@@ -12,9 +13,10 @@
 LockCard {
   id: root
   title: "GALERIA"
-  implicitHeigth: 195
+  color: LockTheme.card
+  implicitHeight: 220
 
-  readonly property string dir: Quickshell.env("HOME") + "/Imágenes/Miku"
+  readonly property string dir: Quickshell.env("HOME") + "/Imágenes/wallpapers"
   property var files: []
   property int current: 0
 
@@ -34,6 +36,7 @@ LockCard {
     //clip: true 
 
     Image {
+      id: photo
       anchors.fill: parent
       fillMode: Image.PreserveAspectCrop
       asynchronous: true 
@@ -42,7 +45,7 @@ LockCard {
 
     Rectangle {
       id: photoMask
-      anchirs.fill: parent 
+      anchors.fill: parent 
       radius: 12
       visible: false 
       layer.enabled: true 

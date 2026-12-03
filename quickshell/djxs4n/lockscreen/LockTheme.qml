@@ -24,7 +24,7 @@ Singleton {
   readonly property color soft:    alpha(Theme.color6, 0.18)
   readonly property color line:    alpha(Theme.color5, 0.45)
 
-  readonly property color text:    Theme.foregorund
+  readonly property color text:    Theme.foreground
   readonly property color muted:   Theme.color8
   readonly property color accent:  Theme.color13 
   readonly property color accent2: Theme.color12 

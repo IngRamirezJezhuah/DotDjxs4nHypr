@@ -13,6 +13,7 @@ import "../common/"
 LockCard {
   id: root
   title: "MÚSICA"
+  color: LockTheme.card
 
   property var player: null
   readonly property string fallbackCover:

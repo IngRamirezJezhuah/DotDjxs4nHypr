@@ -12,6 +12,8 @@ import "../common/"
 LockCard {
   id: root
   title: "NOTIFICACIONES - PREVIEW" 
+  color: LockTheme.card
+
 
   property var items: [
     { app: "Discord", title: "Equipo Dev", body: "Revision de Pr lista en main.", time: "2m" },
