@@ -29,9 +29,18 @@ WlSessionLockSurface {
   readonly property real panelH: Math.max(iconSize, Math.min(height - 80, 660))
 
   property real grow: 0 // esacala giro y blur 
-  property real expand: 0 // expansion panel  
+  property real expand: 0 // expansion panel 
+  property bool closing: false 
+
+  function startClose() {
+    if ( root.closing ) retunr
+    root.closing = true 
+    openAnim.stop()
+    closeAnim.start()
+  }
 
   SequentialAnimation {
+    id: openAnim
     running: true
 
     // fase 1 candado chiquito y giro de 360 grados
@@ -53,6 +62,28 @@ WlSessionLockSurface {
       duration: 650
       easing.type: Easing.OutQuint
     }
+  }
+
+  SequentialAnimation {
+    id: closeAnim
+    running: false 
+
+    NumberAnimation {
+      target: root
+      property: "expand"
+      to: 0
+      duration: 380
+      easing.type: Easing.InQuint
+    }
+
+    NumberAnimation {
+      target: root
+      property: "grow"
+      to: 0
+      duration: 450
+      easing.type: Easing.InCubic 
+    }
+    onFinished: root.unlocked()
   }
 
   // ===============================================
@@ -146,7 +177,7 @@ WlSessionLockSurface {
       id: center 
       Layout.fillWidth: true
       Layout.fillHeight: true
-      onUnlocked: root.unlocked()
+      onUnlocked: root.startClose()
     } 
 
     // Espacio para las notis 

@@ -31,7 +31,7 @@ LockCard {
         Layout.fillWidth: true 
         implicitHeight: col.implicitHeight + 16
         radius: 12
-        color: lockTheme.soft 
+        color: LockTheme.soft 
         border.width: 1
         border.color: LockTheme.line 
 
@@ -56,7 +56,7 @@ LockCard {
 
             Text {
               text: modelData.time
-              font.family: Theme.muted 
+              font.family: Theme.fontFamily
               font.pixelSize: 10 
               color: LockTheme.muted 
             }
@@ -68,7 +68,7 @@ LockCard {
             font.pixelSize: 12 
             font.bold: true 
             color: LockTheme.text 
-            elide: Text.ElideRigth
+            elide: Text.ElideRight 
           }
 
           Text {
@@ -77,11 +77,11 @@ LockCard {
             font.family: Theme.fontFamily
             font.pixelSize: 11
             color: LockTheme.muted 
-            elide: Text.ElideRigth 
+            elide: Text.ElideRight 
           }
         }
       }
     }
-    Item { Layout.fillWidth: true }
+    Item { Layout.fillHeight: true }
   }
 }

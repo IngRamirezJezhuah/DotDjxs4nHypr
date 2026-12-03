@@ -31,7 +31,7 @@
 
    Item {
      id: body
-     anchors.top: parent.top
+     anchors.top: titleText.bottom
      anchors.left: parent.left
      anchors.right: parent.right
      anchors.bottom: parent.bottom 

@@ -15,7 +15,7 @@ Item {
     anchors.margins: 14
     spacing: 10
 
-    RingsCard {
+    CarruselCard {
       Layout.fillWidth: true
     }
 

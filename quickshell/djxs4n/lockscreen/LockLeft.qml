@@ -13,6 +13,7 @@
 
    ColumnLayout {
      anchors.fill: parent
+     anchors.margins: 14
      spacing: 10
 
      WeatherCard {
@@ -29,10 +30,5 @@
        Layout.fillWidth: true 
        Layout.fillHeight: true
      }
-
-     CarruselCard {
-       Layout.fillWidth: true
-       Layout.fillHeight: true 
-     } 
    }
  }

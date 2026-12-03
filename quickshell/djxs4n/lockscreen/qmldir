@@ -7,8 +7,6 @@ LockCard 1.0 LockCard.qml
 LockLeft 1.0 LockLeft.qml
 WeatherCard 1.0 WeatherCard.qml 
 FastfetchCard 1.0 FastfetchCard.qml
-RingGauge 1.0 RingGauge.qml
-RingsCard 1.0 RingsCard.qml
 NotificationsCard 1.0 NotificationsCard.qml
 LockRight 1.0 LockRight.qml 
 MusicCard 1.0 MusicCard.qml 

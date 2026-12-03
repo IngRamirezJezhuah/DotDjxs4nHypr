@@ -11,6 +11,7 @@
 LockCard {
   id: root
   title: "CLIMA · PREVIEW"
+  //color: LockTheme.card
 
   property string city: "Zorin City"
   property string temp: "24°"

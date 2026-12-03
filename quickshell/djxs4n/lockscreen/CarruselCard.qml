@@ -11,7 +11,8 @@
 
 LockCard {
   id: root
-  title: "NOTA"
+  title: "GALERIA"
+  implicitHeigth: 195
 
   readonly property string dir: Quickshell.env("HOME") + "/Imágenes/Miku"
   property var files: []
@@ -23,20 +24,35 @@ LockCard {
       root.current = 0
       return
     }
-    let next = Math.floor(Math.random() * root,files,length)
+    let next = Math.floor(Math.random() * root.files.length)
     if (next === root.current) next = (next + 1) % root.files.length
     root.current = next
   }
 
   Item {
     anchors.fill: parent
-    clip: true 
+    //clip: true 
 
     Image {
       anchors.fill: parent
       fillMode: Image.PreserveAspectCrop
       asynchronous: true 
       source: root.files.length ? "file://" + root.dir + "/" + root.files[root.current] : ""
+    }
+
+    Rectangle {
+      id: photoMask
+      anchirs.fill: parent 
+      radius: 12
+      visible: false 
+      layer.enabled: true 
+    }
+
+    MultiEffect {
+      anchors.fill: parent
+      source: photo 
+      maskEnabled: true 
+      maskSource: photoMask 
     }
   }
 
@@ -54,7 +70,8 @@ LockCard {
       "-maxdepth", "1",
       "-type", "f",
       "-not", "-name", ".*",
-      "-printf", "%f/n"
+      "(", "-iname", "*.jpg", "-o", "-iname", "*.jpeg", "-o", "-iname", "*.png", "-o", "-iname", "*.webp", ")",
+      "-printf", "%f\n"
     ]
 
     stdout: StdioCollector {

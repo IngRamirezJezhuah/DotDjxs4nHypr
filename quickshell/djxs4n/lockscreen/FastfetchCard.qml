@@ -13,6 +13,7 @@
 LockCard {
   id: root
   title: "SYSTEM"
+  color: LockTheme.card
 
   property var info: ({})
 
@@ -37,6 +38,11 @@ LockCard {
         if (e.type === "WM")     m.wm = r.prettyName || r.processName
         if (e.type === "Shell")  m.shell = r.exeName || r.prettyName
         if (e.type === "CPU")    m.cpu = r.cpu || r.codeName
+        if (e.type === "GPU") {
+          const gpus = Array.isArray(r) ? r : [r]
+          const pick = gpus.fing(g => g.type == "Discrete") || gpus[0]
+          if (pick) m.gpu = pick.name
+        }
         if (e.type === "Memory") m.memory = humanBytes(r.used) + " / " + humanBytes(r.total)
       }
 
@@ -46,45 +52,59 @@ LockCard {
     }
   }
 
-  ColumnLayout {
-    anchors.fill: parent
-    spacing: 1
+  RowLayout {
+    anchors.fill: parent 
+    spacing: 12
 
-    Repeater {
-      model: ["os", "kernel", "wm", "shell", "cpu", "memory"]
+    // Logo de la distro
+    Text {
+      Layout.alignment: Qt.AlignVCenter
+      text: "\uf32f"
+      font.family: Theme.fontFamily
+      font.pixelSize: 44 
+      color: LockTheme.accent2 
+    }
 
-      RowLayout {
-        Layout.fillWidth: true
-        spacing: 6
+    ColumnLayout {
+      Layout.fillWidth: true 
+      Layout.fillHeight: true 
+      spacing: 2 
 
-        Text {
-          text: modelData.toUpperCase()
-          font.family: Theme.fontFamily
-          font.pixelSize: 10
-          font.bold: true
-          color: LockTheme.muted
-          Layout.preferredWidth: 50
-        }
+      Repeater {
+        model: ["os", "kernel", "wm", "shell", "cpu", "gpu", "memory"]
 
-        Text {
-          Layout.fillWidth: true
-          text: root.info[modelData] || "…"
-          font.family: Theme.fontFamily
-          font.pixelSize: 11
-          color: LockTheme.text
-          elide: Text.ElideRight
+        RowLayout {
+          Layout.fillWidth: true 
+          spacing: 6
+          Text {
+            text: modelData.toUpperCase
+            font.family: Theme.fontFamily
+            font.bold: true 
+            color: LockTheme.muted 
+            Layout.preferredWidth: 46
+          }
+
+          Text {
+            Layout.fillWidth: true 
+            text: root.info[modelData] || "..."
+            font.family: Theme.fontFamily
+            font.pixelSize: 11
+            color: LockTheme.text 
+            elide: Text.ElideRight
+          }
         }
       }
     }
-  }
 
-  Process {
-    id: fetchProc
-    running: true
-    command: ["fastfetch", "--format", "json"]
+    Process {
+      id: fetchProc
+      running: true 
+      command: ["fastfetch", "--format", "json"]
 
-    stdout: StdioCollector {
-      onStreamFinished: root.parse(text)
+      stdout: StdioCollector {
+        onStreamFinished: root.parse(text)
     }
   }
 }
+
+ 
