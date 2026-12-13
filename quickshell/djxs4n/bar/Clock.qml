@@ -34,6 +34,7 @@ Item {
       visible: root.showDate
       text: Qt.formatDateTime(clock.date, "yyyy, dd MMMM, dddd")
       color: Theme.cyan
+      //color: #ffffffff
     }
   }
 
