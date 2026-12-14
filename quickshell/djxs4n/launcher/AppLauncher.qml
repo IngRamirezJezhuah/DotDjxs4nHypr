@@ -200,11 +200,27 @@ PanelWindow {
           border.color: Theme.border
 
           Image {
+            id: bgWallpaper
+            property int wallVersion: 0
+
             anchors.fill: parent
-            source: "file://" + Quickshell.env("HOME") +"/.config/hypr/wallpaper_effects/.wallpaper_current"
-            fillMode: Image.PreservedAspectCrop
+            cache: false
+            source: "file://" + Quickshell.env("HOME") +"/.config/hypr/wallpaper_effects/.wallpaper_current?v=" + wallVersion
+            fillMode: Image.PreserveAspectCrop
             asynchronous: true 
             opacity: 0.42
+
+            Connections {
+              target: AppLauncherState
+              function onLauncherVisibleChanged() {
+                if ( AppLauncherState.launcherVisible) bgWallpaper.wallVersion++
+              }
+            }
+
+            Connections {
+              target: Theme
+              function backgroundChanged() { bgWallpaper.wallVersion++ }
+            }
           }
 
           AppsTab {
