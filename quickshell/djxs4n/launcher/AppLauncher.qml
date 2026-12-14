@@ -219,7 +219,7 @@ PanelWindow {
 
             Connections {
               target: Theme
-              function backgroundChanged() { bgWallpaper.wallVersion++ }
+              function onBackgroundChanged() { bgWallpaper.wallVersion++ }
             }
           }
 
@@ -228,9 +228,14 @@ PanelWindow {
             visible: AppLauncherState.activeTab === 0
           }
 
+          FilesTab {
+            anchors.fill: parent
+            visible: AppLauncherState.activeTab === 1 
+          }
+
           Label {
             anchors.centerIn: parent
-            visible: AppLauncherState.activeTab !== 0 
+            visible: AppLauncherState.activeTab > 1 
             text: "Vista pestaña " + (AppLauncherState.activeTab +1 )
             + (AppLauncherState.searchQuery ? " - filtro: " + AppLauncherState.searchQuery : "")
             color: Theme.muted

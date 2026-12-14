@@ -1,4 +1,5 @@
 singleton AppLauncherState 1.0 AppLauncherState.qml
 AppLauncher 1.0 AppLauncher.qml
 AppsTab 1.0 AppsTab.qml 
+FilesTab 1.0 FilesTab.qml
 

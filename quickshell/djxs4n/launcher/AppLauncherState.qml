@@ -17,6 +17,7 @@ QtObject {
   property int activeTab: 0
   property int selectedIndex: 0
   property var recentIds: []
+  property string lastFolder: Quickshell.env("HOME") + "/Escritorio"
 
   readonly property string stateFile: Quickshell.env("HOME") + "/.cache/djxs4n-launcher.json"
 
@@ -40,7 +41,10 @@ QtObject {
     onLoaded: {
       try {
         const data = JSON.parse(text())
-          if (data && Array.isArray(data.recentIds)) recentIds = data.recentIds
+        if (data) {
+          if (Array.isArray(data.recentIds)) recentIds = data,recentIds
+          if (typeof data.lastFolder === "string" && datat.lastFolder.length > 0) lastFolder = data.lastFolder
+        }
         } catch (e) {
           recentIds = []
       }
@@ -109,7 +113,20 @@ QtObject {
     })
     return list 
   }
-  
+
+  function _saveState(): void {
+    _statteView.setText(JSON.stringify({
+      recentIds: recentIds,
+      lastFolder: lastFolder
+    }, null, 2))
+  }
+
+  function setLastFolder(path: string): void {
+    if (!path) return
+    lastFolder = path
+    _saveState()
+  }
+
   function recordLaunch(id: string): void {
     if (!id) return
     let list = recentIds.slice()
@@ -119,7 +136,7 @@ QtObject {
     if (list.length > 12) list = list.slice(0, 12)
 
     recentIds = list
-    _statteView.setText(JSON.stringify({ recentIds: list }, null, 2))
+    _saveState()
   }
 }
 
