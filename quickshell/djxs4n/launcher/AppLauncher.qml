@@ -146,9 +146,9 @@ PanelWindow {
           Repeater {
             model: [
               { label: "Todas" , icon: "󰃇" },
-              { label: "Cuadricula" , icon: "󰪵" },
-              { label: "recientes" , icon: "" },
-              { label: "Categorias" , icon: "" }
+              { label: "Carpetas" , icon: "󰉋" },
+              { label: "Comandos" , icon: "󰆍" },
+              { label: "Segundo plano" , icon: "󱂬" }
             ]
 
             Rectangle {
@@ -194,12 +194,27 @@ PanelWindow {
           Layout.fillWidth: true
           Layout.fillHeight: true 
           radius: 12
-          color: Theme.alpha(Theme.color0, 0.45)
+          clip: true 
+          color: Theme.background
           border.width: 1 
           border.color: Theme.border
 
+          Image {
+            anchors.fill: parent
+            source: "file://" + Quickshell.env("HOME") +"/.config/hypr/wallpaper_effects/.wallpaper_current"
+            fillMode: Image.PreservedAspectCrop
+            asynchronous: true 
+            opacity: 0.42
+          }
+
+          AppsTab {
+            anchors.fill: parent
+            visible: AppLauncherState.activeTab === 0
+          }
+
           Label {
             anchors.centerIn: parent
+            visible: AppLauncherState.activeTab !== 0 
             text: "Vista pestaña " + (AppLauncherState.activeTab +1 )
             + (AppLauncherState.searchQuery ? " - filtro: " + AppLauncherState.searchQuery : "")
             color: Theme.muted
